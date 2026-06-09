@@ -1,0 +1,3029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saigal Clinic® — Science | Lifestyle</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================================================
+           1. DESIGN SYSTEM & VARIABLES (PREMIUM DARK AESTHETICS)
+           ========================================================================== */
+        :root {
+            --bg-primary: #0A0E2A;
+            --bg-secondary: #05081E;
+            --bg-card: #0F1535;
+            --bg-card-hover: #161D4C;
+            
+            --accent-pink: #E8609A;
+            --accent-blue: #4A9EF5;
+            --accent-purple: #8B5CF6;
+            
+            --text-primary: #FFFFFF;
+            --text-secondary: #C8D6F0;
+            --text-muted: #7A8CAE;
+            
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-glow: rgba(74, 158, 245, 0.25);
+            
+            --gradient-cta: linear-gradient(135deg, #E8609A, #4A9EF5);
+            --gradient-blue-purple: linear-gradient(135deg, #4A9EF5, #8B5CF6);
+            --gradient-glow: linear-gradient(135deg, rgba(232, 96, 154, 0.15), rgba(74, 158, 245, 0.15));
+            --gradient-card: linear-gradient(135deg, rgba(15, 21, 53, 0.75), rgba(5, 8, 30, 0.9));
+            
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --transition-bounce: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            
+            --font-headings: 'Syne', sans-serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        /* Reset & Global */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+        }
+
+        body {
+            position: relative;
+            min-height: 100vh;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-headings);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+
+        p {
+            font-family: var(--font-body);
+            color: var(--text-secondary);
+            font-weight: 400;
+            font-size: 1.05rem;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        input, textarea, button {
+            font-family: inherit;
+            outline: none;
+        }
+
+        /* Selection */
+        ::selection {
+            background-color: var(--accent-pink);
+            color: var(--text-primary);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--bg-card);
+            border: 2px solid var(--bg-primary);
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-blue);
+        }
+
+        /* Container Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-padding {
+            padding: 8rem 0;
+        }
+
+        /* ==========================================================================
+           2. REUSABLE COMPONENTS & UTILITIES
+           ========================================================================== */
+        
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.85rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition-bounce);
+            border: none;
+            letter-spacing: 0.03em;
+        }
+
+        .btn-gradient {
+            background: var(--gradient-cta);
+            color: var(--text-primary);
+            box-shadow: 0 4px 20px rgba(232, 96, 154, 0.3);
+        }
+
+        .btn-gradient::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #4A9EF5, #E8609A);
+            opacity: 0;
+            transition: var(--transition-smooth);
+            z-index: 1;
+        }
+
+        .btn-gradient:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 6px 25px rgba(74, 158, 245, 0.4);
+        }
+
+        .btn-gradient:hover::before {
+            opacity: 1;
+        }
+
+        .btn-gradient span {
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(5px);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--accent-blue);
+            color: var(--text-primary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(74, 158, 245, 0.15);
+        }
+
+        /* Section Headers */
+        .section-header {
+            max-width: 800px;
+            margin-bottom: 4rem;
+            text-align: left;
+        }
+
+        .section-tag {
+            color: var(--accent-pink);
+            font-family: var(--font-body);
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .section-title {
+            font-size: clamp(2.5rem, 5vw, 3.8rem);
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            line-height: 1.05;
+        }
+
+        .section-subtitle {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+        }
+
+        /* Cards & Surfaces */
+        .glass-card {
+            background: var(--gradient-card);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 2.5rem;
+            backdrop-filter: blur(10px);
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(232, 96, 154, 0.03), rgba(74, 158, 245, 0.03));
+            opacity: 0;
+            transition: var(--transition-smooth);
+            pointer-events: none;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4), 
+                        0 0 30px rgba(74, 158, 245, 0.05);
+        }
+
+        .glass-card:hover::before {
+            opacity: 1;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-flex;
+            padding: 0.35rem 1rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-secondary);
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+            transition: var(--transition-smooth);
+        }
+
+        .badge-accent-1 {
+            border-color: var(--accent-pink);
+            color: var(--accent-pink);
+            background: rgba(232, 96, 154, 0.05);
+        }
+
+        .badge-accent-2 {
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+            background: rgba(74, 158, 245, 0.05);
+        }
+
+        /* Form Controls */
+        .form-group {
+            position: relative;
+            margin-bottom: 2rem;
+            width: 100%;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1.1rem 1.5rem;
+            background: rgba(6, 9, 31, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: var(--transition-smooth);
+            font-family: var(--font-body);
+        }
+
+        .form-input:focus {
+            border-color: var(--accent-blue);
+            background: rgba(6, 9, 31, 0.9);
+            box-shadow: 0 0 15px rgba(74, 158, 245, 0.15);
+        }
+
+        .form-label {
+            position: absolute;
+            left: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            transition: var(--transition-smooth);
+            pointer-events: none;
+            font-size: 1rem;
+            background: transparent;
+        }
+
+        .form-input:focus ~ .form-label,
+        .form-input:not(:placeholder-shown) ~ .form-label {
+            top: 0;
+            transform: translateY(-50%) scale(0.8);
+            left: 1rem;
+            padding: 0 0.5rem;
+            color: var(--accent-blue);
+            background: var(--bg-card);
+            border-radius: 4px;
+        }
+
+        textarea.form-input {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        textarea.form-input ~ .form-label {
+            top: 1.5rem;
+            transform: none;
+        }
+
+        textarea.form-input:focus ~ .form-label,
+        textarea.form-input:not(:placeholder-shown) ~ .form-label {
+            top: 0;
+            transform: translateY(-50%) scale(0.8);
+        }
+
+        /* Intersection Observer Animations */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), 
+                        transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .animate-on-scroll.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
+        .delay-4 { transition-delay: 0.4s; }
+
+        /* ==========================================================================
+           3. NAVIGATION BAR
+           ========================================================================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition-smooth);
+            border-bottom: 1px solid transparent;
+            padding: 1.5rem 0;
+        }
+
+        .navbar.scrolled {
+            padding: 0.9rem 0;
+            background: rgba(10, 14, 42, 0.75);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Branding Logo */
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-wrapper {
+            width: 150px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-text-group {
+            display: flex;
+            flex-direction: column;
+            border-left: 1px solid rgba(255, 255, 255, 0.15);
+            padding-left: 0.8rem;
+        }
+
+        .logo-brand {
+            font-family: var(--font-headings);
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.1;
+            display: flex;
+            align-items: center;
+            gap: 0.1rem;
+        }
+        
+        .logo-brand sup {
+            font-size: 0.65rem;
+            top: -0.4em;
+        }
+
+        .logo-tagline {
+            font-family: var(--font-body);
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-top: 1px;
+        }
+
+        /* Nav Links */
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-link {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-cta);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-link:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Mobile Menu Button */
+        .nav-toggle {
+            display: none;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 6px;
+            width: 30px;
+            height: 24px;
+            justify-content: center;
+            z-index: 1001;
+        }
+
+        .nav-bar {
+            width: 100%;
+            height: 2px;
+            background-color: var(--text-primary);
+            transition: var(--transition-smooth);
+            border-radius: 2px;
+        }
+
+        /* Open state of mobile menu toggler */
+        .nav-toggle.open .nav-bar:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+
+        .nav-toggle.open .nav-bar:nth-child(2) {
+            opacity: 0;
+        }
+
+        .nav-toggle.open .nav-bar:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+
+        /* ==========================================================================
+           4. SECTION 1 — HERO
+           ========================================================================== */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding-top: 8rem;
+            background-color: var(--bg-primary);
+            overflow: hidden;
+        }
+
+        /* DNA Particle Background Canvas */
+        #hero-dna-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: all;
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-tag {
+            background: rgba(232, 96, 154, 0.08);
+            border: 1px solid rgba(232, 96, 154, 0.25);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            color: var(--accent-pink);
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 2rem;
+            box-shadow: 0 0 20px rgba(232, 96, 154, 0.1);
+        }
+
+        .hero-headline {
+            font-size: clamp(3rem, 7vw, 5.8rem);
+            line-height: 1.0;
+            margin-bottom: 2rem;
+            font-weight: 800;
+            background: linear-gradient(180deg, #FFFFFF 0%, #C8D6F0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subheadline {
+            font-size: clamp(1.1rem, 2vw, 1.35rem);
+            color: var(--text-secondary);
+            margin-bottom: 3.5rem;
+            line-height: 1.6;
+            font-weight: 400;
+            max-width: 780px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Pillars in Hero */
+        .hero-pillars {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            margin-bottom: 4.5rem;
+            flex-wrap: wrap;
+        }
+
+        .pillar-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 0.75rem 1.8rem;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            transition: var(--transition-smooth);
+        }
+
+        .pillar-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--accent-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(74, 158, 245, 0.1);
+        }
+
+        .pillar-icon {
+            color: var(--accent-pink);
+            font-size: 1.3rem;
+            animation: pulse-glow 2s infinite ease-in-out;
+        }
+        
+        .pillar-item:nth-child(2) .pillar-icon {
+            color: var(--accent-blue);
+        }
+        
+        .pillar-item:nth-child(3) .pillar-icon {
+            color: var(--accent-purple);
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.7; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.15); }
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 6rem;
+        }
+
+        /* Animated Stats Counter Bar */
+        .hero-stats-bar {
+            background: rgba(15, 21, 53, 0.65);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 2.5rem;
+            backdrop-filter: blur(15px);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            text-align: left;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
+            padding-right: 1.5rem;
+        }
+
+        .stat-item:last-child {
+            border-right: none;
+            padding-right: 0;
+        }
+
+        .stat-num {
+            font-size: 1.8rem;
+            font-weight: 800;
+            font-family: var(--font-headings);
+            background: var(--gradient-cta);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .stat-value {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        /* ==========================================================================
+           5. SECTION 2 — ABOUT DR. SAIGAL
+           ========================================================================== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 5rem;
+            align-items: start;
+        }
+
+        /* Left timeline */
+        .timeline-wrapper {
+            position: relative;
+            padding-left: 2.5rem;
+        }
+
+        .timeline-track {
+            position: absolute;
+            left: 7px;
+            top: 10px;
+            bottom: 10px;
+            width: 2px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .timeline-progress-line {
+            position: absolute;
+            left: 7px;
+            top: 10px;
+            width: 2px;
+            height: 0%;
+            background: var(--gradient-cta);
+            box-shadow: 0 0 10px rgba(74, 158, 245, 0.8);
+            transition: height 0.1s ease-out;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2.5rem;
+            transition: var(--transition-smooth);
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-node {
+            position: absolute;
+            left: -2.5rem;
+            top: 6px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--bg-primary);
+            border: 3px solid rgba(255, 255, 255, 0.15);
+            z-index: 3;
+            transition: var(--transition-bounce);
+        }
+
+        .timeline-item.active .timeline-node {
+            border-color: var(--accent-pink);
+            background: var(--text-primary);
+            box-shadow: 0 0 15px var(--accent-pink);
+            transform: scale(1.2);
+        }
+        
+        .timeline-item:nth-child(even).active .timeline-node {
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 15px var(--accent-blue);
+        }
+
+        .timeline-content {
+            opacity: 0.4;
+            transform: translateX(-10px);
+            transition: var(--transition-smooth);
+        }
+
+        .timeline-item.active .timeline-content {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .timeline-year {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.25rem;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-year {
+            color: var(--accent-pink);
+        }
+
+        .timeline-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.35rem;
+        }
+
+        .timeline-desc {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        /* Right side: Bio Card & Testimonial */
+        .bio-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+            position: sticky;
+            top: 120px;
+        }
+
+        .bio-header {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .bio-portrait-container {
+            width: 110px;
+            height: 110px;
+            border-radius: 20px;
+            background: var(--gradient-cta);
+            padding: 3px;
+            box-shadow: 0 8px 25px rgba(232, 96, 154, 0.25);
+            flex-shrink: 0;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bio-portrait {
+            width: 100%;
+            height: 100%;
+            border-radius: 17px;
+            background: var(--bg-card);
+            object-fit: cover;
+            transition: var(--transition-smooth);
+        }
+
+        .bio-portrait-container:hover .bio-portrait {
+            transform: scale(1.08);
+        }
+
+        .bio-title-group h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .bio-title-group p {
+            font-size: 0.95rem;
+            color: var(--accent-blue);
+            font-weight: 600;
+        }
+
+        .bio-badges {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Bold Quote Block */
+        .quote-block {
+            border-left: 4px solid var(--accent-pink);
+            padding-left: 1.8rem;
+            margin: 2rem 0;
+        }
+
+        .quote-text {
+            font-family: var(--font-headings);
+            font-size: 1.7rem;
+            font-weight: 800;
+            line-height: 1.2;
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.01em;
+            text-shadow: 0 0 30px rgba(232, 96, 154, 0.15);
+        }
+
+        .quote-author {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* Testimonial Card */
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .testimonial-stars {
+            color: #FBBF24;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-text {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            font-style: italic;
+            line-height: 1.6;
+            margin-bottom: 1.25rem;
+        }
+
+        .testimonial-meta {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .testimonial-meta span {
+            font-weight: 400;
+            color: var(--text-muted);
+        }
+
+        /* ==========================================================================
+           6. SECTION 3 — SCIENCE HUB
+           ========================================================================== */
+        .essay-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .essay-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .essay-thumbnail-wrapper {
+            width: 100%;
+            height: 200px;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .essay-thumbnail {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-smooth);
+        }
+
+        .essay-card:hover .essay-thumbnail {
+            transform: scale(1.04);
+        }
+
+        .essay-card.featured {
+            grid-column: span 2;
+            flex-direction: row;
+            gap: 3.5rem;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(15, 21, 53, 0.8) 0%, rgba(232, 96, 154, 0.05) 100%);
+            border-color: rgba(232, 96, 154, 0.2);
+        }
+
+        .essay-card.featured .essay-thumbnail-wrapper {
+            width: 45%;
+            height: 280px;
+            margin-bottom: 0;
+            flex-shrink: 0;
+        }
+
+        .essay-card-body {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            flex-grow: 1;
+        }
+
+        .essay-date {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0.85rem;
+            font-weight: 600;
+        }
+
+        .essay-title {
+            font-size: 1.65rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            line-height: 1.2;
+            transition: var(--transition-smooth);
+        }
+
+        .essay-card:hover .essay-title {
+            color: var(--accent-blue);
+        }
+        
+        .essay-card.featured:hover .essay-title {
+            color: var(--accent-pink);
+        }
+
+        .essay-excerpt {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .essay-cta {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--accent-blue);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            margin-top: auto;
+        }
+
+        .essay-card:hover .essay-cta {
+            gap: 0.8rem;
+            color: var(--text-primary);
+        }
+        
+        /* Essay Modal Dialog */
+        .essay-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .essay-modal.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(4, 6, 20, 0.85);
+            backdrop-filter: blur(15px);
+        }
+
+        .modal-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            width: 90%;
+            max-width: 750px;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+            z-index: 2001;
+            padding: 4rem 3rem 3rem 3rem;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+            transform: scale(0.9) translateY(20px);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .essay-modal.open .modal-container {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-primary);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: var(--transition-smooth);
+        }
+
+        .modal-close:hover {
+            background: var(--accent-pink);
+            color: #FFFFFF;
+            transform: rotate(90deg);
+        }
+
+        .modal-header {
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1.5rem;
+        }
+
+        .modal-body {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .modal-body p {
+            margin-bottom: 1.5rem;
+        }
+
+        /* Subscribe Bar */
+        .subscribe-bar {
+            background: rgba(15, 21, 53, 0.5);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2.5rem 3.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 3rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .subscribe-content {
+            max-width: 500px;
+        }
+
+        .subscribe-title {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .subscribe-form {
+            display: flex;
+            gap: 1rem;
+            flex-grow: 1;
+            max-width: 500px;
+        }
+
+        .subscribe-form input {
+            flex-grow: 1;
+            background: rgba(6, 9, 31, 0.8);
+            border: 1px solid var(--border-color);
+            border-radius: 50px;
+            padding: 1rem 1.8rem;
+            color: #FFFFFF;
+            font-size: 1rem;
+            transition: var(--transition-smooth);
+        }
+
+        .subscribe-form input:focus {
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 15px rgba(74, 158, 245, 0.1);
+        }
+
+        .subscribe-form .btn {
+            white-space: nowrap;
+        }
+
+        /* ==========================================================================
+           7. SECTION 4 — ANTI-AGING INSTITUTE (Coming Soon)
+           ========================================================================== */
+        .anti-aging-section {
+            background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            position: relative;
+            overflow: hidden;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .anti-aging-section::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.08) 0%, rgba(0, 0, 0, 0) 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .anti-aging-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .teaser-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+            margin: 5rem 0;
+        }
+
+        .teaser-card {
+            background: rgba(6, 9, 31, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 20px;
+            padding: 2.5rem 1.8rem;
+            transition: var(--transition-smooth);
+        }
+
+        .teaser-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-purple);
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.1);
+        }
+
+        .teaser-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+
+        .teaser-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .waitlist-box {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .waitlist-text {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        /* Form feedback alert */
+        .form-feedback {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            display: none;
+            text-align: center;
+            animation: slide-up-fade 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .form-feedback.success {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #34D399;
+            display: block;
+        }
+
+        @keyframes slide-up-fade {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ==========================================================================
+           8. SECTION 5 — CLINICAL PROTOCOLS (AVOID DISEASE & OPTIMIZE)
+           ========================================================================== */
+        .protocol-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .protocol-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        .protocol-list-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+        }
+
+        .protocol-column h4 {
+            font-size: 1.4rem;
+            margin-bottom: 1.25rem;
+            color: var(--text-primary);
+            border-bottom: 2px solid rgba(255,255,255,0.05);
+            padding-bottom: 0.5rem;
+            position: relative;
+        }
+
+        .protocol-column h4::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            width: 50px;
+            height: 2px;
+            background: var(--accent-pink);
+        }
+
+        .protocol-column:nth-child(2) h4::after {
+            background: var(--accent-blue);
+        }
+
+        .protocol-items {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .protocol-item {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: var(--transition-smooth);
+        }
+
+        .protocol-item:hover {
+            color: var(--text-primary);
+            transform: translateX(3px);
+        }
+
+        .protocol-item::before {
+            content: '✓';
+            color: var(--accent-pink);
+            font-weight: 700;
+        }
+
+        .protocol-column:nth-child(2) .protocol-item::before {
+            color: var(--accent-blue);
+        }
+
+        .protocol-visual-card {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .protocol-img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            display: block;
+            opacity: 0.75;
+            transition: var(--transition-smooth);
+        }
+
+        .protocol-visual-card:hover .protocol-img {
+            transform: scale(1.03);
+            opacity: 0.9;
+        }
+
+        .protocol-overlay-text {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(0deg, rgba(10, 14, 42, 0.95) 0%, rgba(10, 14, 42, 0) 100%);
+            padding: 2.5rem;
+            z-index: 2;
+        }
+
+        .protocol-overlay-text h4 {
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+            color: #FFFFFF;
+        }
+
+        .protocol-overlay-text p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        /* ==========================================================================
+           9. SECTION 6 — ENJOY LIFE!
+           ========================================================================== */
+        .enjoy-grid {
+            display: grid;
+            grid-template-columns: 0.95fr 1.05fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .enjoy-photo-card {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .enjoy-img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            display: block;
+            opacity: 0.8;
+            transition: var(--transition-smooth);
+        }
+
+        .enjoy-photo-card:hover .enjoy-img {
+            transform: scale(1.03);
+            opacity: 0.9;
+        }
+
+        .enjoy-list-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .enjoy-items-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+        }
+
+        .enjoy-pill {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 0.85rem 1rem;
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            backdrop-filter: blur(10px);
+            transition: var(--transition-bounce);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .enjoy-pill:hover {
+            background: var(--gradient-blue-purple);
+            border-color: transparent;
+            color: #FFFFFF;
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 8px 20px rgba(139, 92, 246, 0.25);
+        }
+
+        .enjoy-pill span {
+            font-size: 1.1rem;
+        }
+
+        /* ==========================================================================
+           10. SECTION 7 — YOUTUBE / MEDIA (ACTUAL VIDEO EMBED)
+           ========================================================================== */
+        .youtube-layout {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .video-container {
+            width: 100%;
+            aspect-ratio: 16/9;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+            margin-bottom: 3rem;
+            position: relative;
+            background: #000000;
+        }
+
+        /* Glowing neon frame around the video container */
+        .video-container::after {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: 24px;
+            padding: 1px;
+            background: var(--gradient-cta);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .video-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        .youtube-cta {
+            margin: 3rem 0;
+        }
+
+        .youtube-disclaimer {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* ==========================================================================
+           11. SECTION 8 — PHILANTHROPY
+           ========================================================================== */
+        .philanthropy-layout {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .philanthropy-card {
+            background: var(--gradient-card);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .philanthropy-avatar-container {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--gradient-cta);
+            padding: 3px;
+            box-shadow: 0 0 30px rgba(232, 96, 154, 0.2);
+            margin-bottom: 2rem;
+        }
+
+        .philanthropy-avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: var(--bg-card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .philanthropy-avatar svg {
+            width: 45%;
+            height: 45%;
+            fill: url(#avatar-gradient);
+        }
+
+        .philanthropy-name {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 0.35rem;
+        }
+
+        .philanthropy-role {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--accent-pink);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1.5rem;
+        }
+
+        .philanthropy-badge {
+            background: rgba(232, 96, 154, 0.06);
+            border: 1px solid rgba(232, 96, 154, 0.15);
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            color: var(--accent-pink);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+        }
+
+        .philanthropy-info {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .philanthropy-headline {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .philanthropy-copy {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+        }
+
+        /* ==========================================================================
+           12. SECTION 9 — ASK DR. SAIGAL (Q&A Form)
+           ========================================================================== */
+        .qa-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .qa-form {
+            background: var(--gradient-card);
+            border: 1px solid var(--border-color);
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 24px;
+            padding: 4rem 3.5rem;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .qa-recaptcha-note {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-top: 2rem;
+            line-height: 1.5;
+        }
+
+        .qa-recaptcha-note a {
+            color: var(--accent-blue);
+        }
+        
+        .qa-recaptcha-note a:hover {
+            text-decoration: underline;
+        }
+
+        /* ==========================================================================
+           13. SECTION 10 — FOOTER
+           ========================================================================== */
+        .footer {
+            background: #05081E;
+            border-top: 1px solid var(--border-color);
+            padding: 6rem 0 3rem 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.2fr repeat(4, 0.8fr);
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1.5rem;
+        }
+
+        .footer-brand .logo-wrapper {
+            width: 100%;
+            max-width: 200px;
+        }
+
+        .footer-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .footer-location {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .location-icon {
+            color: var(--accent-pink);
+        }
+
+        .footer-col-title {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .footer-link-item a {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .footer-link-item a:hover {
+            color: var(--accent-blue);
+            transform: translateX(3px);
+            display: inline-block;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .copyright-text {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .trademark-text {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        /* Back to top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 48px;
+            height: 48px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 900;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-smooth);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: var(--gradient-cta);
+            border-color: transparent;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(232, 96, 154, 0.4);
+        }
+
+        /* ==========================================================================
+           14. RESPONSIVE DESIGN (BREAKPOINTS)
+           ========================================================================== */
+        @media (max-width: 1024px) {
+            .about-grid, .philanthropy-layout, .protocol-grid, .enjoy-grid {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+            }
+
+            .bio-sidebar {
+                position: relative;
+                top: 0;
+            }
+
+            .essay-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .essay-card.featured {
+                grid-column: span 2;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1.5fr repeat(2, 1fr);
+                gap: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section-padding {
+                padding: 5rem 0;
+            }
+
+            .navbar {
+                padding: 1rem 0;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 320px;
+                height: 100vh;
+                background: #05081E;
+                border-left: 1px solid var(--border-color);
+                flex-direction: column;
+                justify-content: center;
+                gap: 2.5rem;
+                padding: 3rem;
+                transition: var(--transition-smooth);
+                box-shadow: -10px 0 35px rgba(0,0,0,0.5);
+                z-index: 999;
+            }
+
+            .nav-links.open {
+                right: 0;
+            }
+
+            .nav-toggle {
+                display: flex;
+            }
+
+            .navbar-cta {
+                display: none;
+            }
+
+            .hero-stats-bar {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+
+            .subscribe-bar {
+                flex-direction: column;
+                padding: 2.5rem 2rem;
+                text-align: center;
+                gap: 2rem;
+            }
+
+            .subscribe-form {
+                width: 100%;
+            }
+
+            .teaser-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .enjoy-items-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            
+            .qa-form {
+                padding: 2.5rem 1.8rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-stats-bar {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-item {
+                border-right: none;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+                padding-right: 0;
+                padding-bottom: 1.5rem;
+            }
+
+            .stat-item:last-child {
+                border-bottom: none;
+                padding-bottom: 0;
+            }
+
+            .essay-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .essay-card.featured {
+                grid-column: span 1;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 2rem;
+            }
+
+            .essay-card.featured .essay-thumbnail-wrapper {
+                width: 100%;
+                height: 200px;
+            }
+
+            .enjoy-items-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .subscribe-form {
+                flex-direction: column;
+                border-radius: 16px;
+            }
+
+            .subscribe-form input {
+                border-radius: 12px;
+                padding: 1rem;
+            }
+
+            .subscribe-form .btn {
+                border-radius: 12px;
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SVG Definitions for Gradients -->
+    <svg style="width:0; height:0; position:absolute;" aria-hidden="true">
+        <defs>
+            <linearGradient id="avatar-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#E8609A" />
+                <stop offset="100%" stop-color="#4A9EF5" />
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <!-- ==========================================================================
+       NAVIGATION BAR
+       ========================================================================== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo">
+                <div class="logo-wrapper">
+                    <!-- Inline SVG Recreated Logo -->
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 120" style="display: block; width: 100%; height: auto;">
+                        <!-- DNA Rungs behind text -->
+                        <line x1="39" y1="42.5" x2="39" y2="77.5" stroke="#E8609A" stroke-width="2.5" opacity="0.8"/>
+                        <line x1="75" y1="95" x2="75" y2="25" stroke="#4A9EF5" stroke-width="2.5" opacity="0.8"/>
+                        <line x1="111.25" y1="77.5" x2="111.25" y2="42.5" stroke="#E8609A" stroke-width="2.5" opacity="0.8"/>
+                        
+                        <line x1="147.5" y1="60" x2="147.5" y2="60" stroke="#4A9EF5" stroke-width="2" opacity="0.3"/>
+                        <line x1="183.75" y1="42.5" x2="183.75" y2="77.5" stroke="#E8609A" stroke-width="2" opacity="0.3"/>
+                        <line x1="220" y1="25" x2="220" y2="95" stroke="#4A9EF5" stroke-width="2" opacity="0.3"/>
+                        <line x1="256.25" y1="42.5" x2="256.25" y2="77.5" stroke="#E8609A" stroke-width="2" opacity="0.3"/>
+                        <line x1="292.5" y1="60" x2="292.5" y2="60" stroke="#4A9EF5" stroke-width="2" opacity="0.3"/>
+                        <line x1="328.75" y1="77.5" x2="328.75" y2="42.5" stroke="#E8609A" stroke-width="2" opacity="0.3"/>
+                        
+                        <line x1="365" y1="95" x2="365" y2="25" stroke="#4A9EF5" stroke-width="2.5" opacity="0.8"/>
+                        <line x1="401.25" y1="77.5" x2="401.25" y2="42.5" stroke="#E8609A" stroke-width="2.5" opacity="0.8"/>
+                        <line x1="437.5" y1="60" x2="437.5" y2="60" stroke="#4A9EF5" stroke-width="2.5" opacity="0.8"/>
+                        
+                        <!-- DNA Strands (White) -->
+                        <path d="M 20,60 C 47.5,95 102.5,95 130,60 C 157.5,25 212.5,25 240,60 C 267.5,95 322.5,95 350,60 C 377.5,25 432.5,25 460,60" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.9"/>
+                        <path d="M 20,60 C 47.5,25 102.5,25 130,60 C 157.5,95 212.5,95 240,60 C 267.5,25 322.5,25 350,60 C 377.5,95 432.5,95 460,60" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.9"/>
+                        
+                        <!-- Node Dots -->
+                        <circle cx="20" cy="60" r="4.5" fill="#FFFFFF"/>
+                        <circle cx="39" cy="77.5" r="4.5" fill="#FFFFFF"/>
+                        <circle cx="75" cy="95" r="5" fill="#FFFFFF"/>
+                        <circle cx="111.25" cy="77.5" r="4.5" fill="#FFFFFF"/>
+                        <circle cx="130" cy="60" r="4" fill="#FFFFFF"/>
+                        <circle cx="147.5" cy="42.5" r="4.5" fill="#FFFFFF"/>
+                        <circle cx="183.75" cy="29.7" r="4.5" fill="#FFFFFF"/>
+                        <circle cx="220" cy="25" r="5" fill="#FFFFFF"/>
+                        <circle cx="256.25" cy="29.7" r="4.5" fill="#FFFFFF"/>
+                        <circle cx="292.5" cy="42.5" r="4.5" fill="#FFFFFF"/>
+                        <circle cx="311.25" cy="60" r="4" fill="#FFFFFF"/>
+                        <circle cx="328.75" cy="77.5" r="4.5" fill="#FFFFFF"/>
+                        <circle cx="365" cy="95" r="5" fill="#FFFFFF"/>
+                        <circle cx="401.25" cy="77.5" r="4.5" fill="#FFFFFF"/>
+                        <circle cx="437.5" cy="60" r="4.5" fill="#FFFFFF"/>
+                        <circle cx="460" cy="60" r="4.5" fill="#FFFFFF"/>
+
+                        <!-- Text Overlay Rect -->
+                        <rect x="85" y="40" width="330" height="40" fill="#0A0E2A" rx="8" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" />
+                        <!-- Text -->
+                        <text x="250" y="66" fill="#FFFFFF" font-family="'Syne', sans-serif" font-size="19" font-weight="800" text-anchor="middle" letter-spacing="2.5">A. N. SAIGAL, MD, MPH</text>
+                    </svg>
+                </div>
+                <div class="logo-text-group">
+                    <span class="logo-brand">Saigal Clinic<sup>®</sup></span>
+                    <span class="logo-tagline">Science | Lifestyle</span>
+                </div>
+            </a>
+            
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#science-hub" class="nav-link">Science Hub</a></li>
+                <li><a href="#anti-aging" class="nav-link">Anti-Aging Institute</a></li>
+                <li><a href="#protocols" class="nav-link">Protocols</a></li>
+                <li><a href="#enjoy-life" class="nav-link">Enjoy Life</a></li>
+                <li><a href="#youtube" class="nav-link">YouTube</a></li>
+                <li><a href="#philanthropy" class="nav-link">Philanthropy</a></li>
+            </ul>
+
+            <a href="#contact" class="btn btn-gradient navbar-cta"><span>Ask Dr. Saigal →</span></a>
+
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle Navigation">
+                <span class="nav-bar"></span>
+                <span class="nav-bar"></span>
+                <span class="nav-bar"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ==========================================================================
+       SECTION 1 — HERO
+       ========================================================================== -->
+    <header class="hero-section" id="hero">
+        <canvas id="hero-dna-canvas"></canvas>
+        
+        <div class="container hero-content">
+            <div class="hero-tag animate-on-scroll">A. N. Saigal, MD, MPH</div>
+            
+            <h1 class="hero-headline animate-on-scroll delay-1">The Science of<br>Living Superbly.</h1>
+            
+            <p class="hero-subheadline animate-on-scroll delay-2">
+                Saigal Clinic® is a premier Life Sciences company committed to Evidence-based Health, Wellness & Longevity — founded by A. N. Saigal, MD, MPH, New York State Licensed Physician & Lifestyle Medicine Expert.
+            </p>
+            
+            <div class="hero-pillars animate-on-scroll delay-3">
+                <div class="pillar-item">
+                    <span class="pillar-icon">⚡</span>
+                    <span>Be Well & Fit</span>
+                </div>
+                <div class="pillar-item">
+                    <span class="pillar-icon">🔥</span>
+                    <span>Have More Fun</span>
+                </div>
+                <div class="pillar-item">
+                    <span class="pillar-icon">🧬</span>
+                    <span>Enjoy Science!</span>
+                </div>
+            </div>
+            
+            <div class="hero-actions animate-on-scroll delay-4">
+                <a href="#science-hub" class="btn btn-gradient"><span>Explore the Science →</span></a>
+                <a href="#protocols" class="btn btn-outline">Our Protocols →</a>
+            </div>
+            
+            <!-- Stats Bar -->
+            <div class="hero-stats-bar animate-on-scroll delay-4">
+                <div class="stat-item">
+                    <span class="stat-num">MD, MPH</span>
+                    <span class="stat-label">Licensed Physician</span>
+                    <span class="stat-value">NYS Board Certified</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-num">NYC</span>
+                    <span class="stat-label">Based In</span>
+                    <span class="stat-value">Manhattan Core</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-num" data-count="100">0%</span>
+                    <span class="stat-label">Focus</span>
+                    <span class="stat-value">Lifestyle Medicine</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-num">COMING</span>
+                    <span class="stat-label">Status</span>
+                    <span class="stat-value">Anti-Aging Soon</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================================================
+       SECTION 2 — ABOUT DR. SAIGAL
+       ========================================================================== -->
+    <section class="section-padding container" id="about">
+        <div class="section-header animate-on-scroll">
+            <span class="section-tag">Academic & Professional Journey</span>
+            <h2 class="section-title">The Credentials Behind The Vision.</h2>
+            <p class="section-subtitle">A lifetime of dedicated molecular biology research, epidemiology studies, surgical and clinical excellence, and proactive medicine practice.</p>
+        </div>
+        
+        <div class="about-grid">
+            <!-- Left timeline -->
+            <div class="timeline-wrapper">
+                <div class="timeline-track"></div>
+                <div class="timeline-progress-line"></div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-node"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">Foundation</div>
+                        <h4 class="timeline-title">BS Biological Sciences</h4>
+                        <p class="timeline-desc">St. Mary's University Honors College, San Antonio TX</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-node"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">Public Health</div>
+                        <h4 class="timeline-title">Master of Public Health (MPH)</h4>
+                        <p class="timeline-desc">University of Texas Health Science Center, Houston</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-node"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">Medicine</div>
+                        <h4 class="timeline-title">Doctor of Medicine (MD)</h4>
+                        <p class="timeline-desc">UT Health San Antonio — Specialization in Molecular Biology & Epidemiology research</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-node"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">Surgery</div>
+                        <h4 class="timeline-title">Surgical Internship</h4>
+                        <p class="timeline-desc">Weill Cornell Medical Center / New York Presbyterian, NYC</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-node"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">Specialization</div>
+                        <h4 class="timeline-title">Orthopaedic House Staff</h4>
+                        <p class="timeline-desc">Lower Manhattan Hospital (Weill Cornell Medicine Downtown)</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-node"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">Clinical Care</div>
+                        <h4 class="timeline-title">Family Practice Training</h4>
+                        <p class="timeline-desc">Good Samaritan University Hospital</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-node"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">Recognition</div>
+                        <h4 class="timeline-title">I-Care Kudos Award</h4>
+                        <p class="timeline-desc">Awarded for Exceptional Patient Care & Medical Dedication</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-node"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">Affiliation</div>
+                        <h4 class="timeline-title">Member</h4>
+                        <p class="timeline-desc">American College of Physicians</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-node"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">Leadership</div>
+                        <h4 class="timeline-title">CEO & Founder</h4>
+                        <p class="timeline-desc">Saigal Clinic® — Manhattan, New York City</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-node"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">Practice</div>
+                        <h4 class="timeline-title">Physician</h4>
+                        <p class="timeline-desc">Trinity Health Primary Care</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right bio card with REAL portrait -->
+            <div class="bio-sidebar animate-on-scroll">
+                <div class="glass-card">
+                    <div class="bio-header">
+                        <div class="bio-portrait-container">
+                            <img src="https://saigalclinic.com/wp-content/uploads/2023/03/03-683x1024.jpg" alt="Dr. Ammar Saigal" class="bio-portrait">
+                        </div>
+                        <div class="bio-title-group">
+                            <h3>Dr. Ammar Saigal</h3>
+                            <p>Founder & CEO, Saigal Clinic®</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bio-badges">
+                        <span class="badge badge-accent-1">MD</span>
+                        <span class="badge badge-accent-2">MPH</span>
+                        <span class="badge">NY Licensed</span>
+                        <span class="badge">ACP Member</span>
+                        <span class="badge badge-accent-1">Lifestyle Medicine</span>
+                    </div>
+                    
+                    <!-- Direct Voice Quote Block -->
+                    <div class="quote-block">
+                        <div class="quote-text">
+                            "You should definitely try to get as JACKED as possible — morph into a superhuman!!"
+                        </div>
+                        <div class="quote-author">— A. N. Saigal, MD, MPH</div>
+                    </div>
+                    
+                    <!-- Patient Testimonial -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">★★★★★</div>
+                        <div class="testimonial-text">
+                            "Dr. Saigal could not have been more professional and caring when my grandfather had vascular surgery at New York Presbyterian. He never failed to be punctual, caring and informative. I appreciate all of his help and could not recommend a better person."
+                        </div>
+                        <div class="testimonial-meta">
+                            Grandson of Patient <span>— Verified Review</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       SECTION 3 — SCIENCE HUB (Essays)
+       ========================================================================== -->
+    <section class="section-padding container" id="science-hub">
+        <div class="section-header animate-on-scroll">
+            <span class="section-tag">Science Publications</span>
+            <h2 class="section-title">Popular Science Micro-Essays.</h2>
+            <p class="section-subtitle">by A. N. Saigal, MD, MPH</p>
+        </div>
+        
+        <div class="essay-grid">
+            <!-- Featured Card (Full Width) with REAL thumbnail image -->
+            <div class="glass-card essay-card featured animate-on-scroll">
+                <div class="essay-thumbnail-wrapper">
+                    <img src="https://saigalclinic.com/wp-content/uploads/2024/06/WhatsApp-Image-2024-06-11-at-09.44.36_1e9ac39d.jpg" alt="Morph into a Superhuman" class="essay-thumbnail">
+                </div>
+                <div class="essay-card-body">
+                    <span class="essay-date">June 2024 • Featured Essay</span>
+                    <h3 class="essay-title">MORPH INTO A SUPERHUMAN!</h3>
+                    <p class="essay-excerpt">
+                        Good Health Requires Strength & Power. Hello! It's DOC here. You should definitely try to get as JACKED as possible — morph into a superhuman!! Sarcopenia—the age-related loss of muscle mass—is one of the greatest threats to healthspan...
+                    </p>
+                    <div class="essay-badges" style="margin-bottom: 1.5rem;">
+                        <span class="badge badge-accent-1">Fitness</span>
+                        <span class="badge badge-accent-2">Lifestyle Medicine</span>
+                    </div>
+                    <a class="essay-cta" onclick="openEssayModal(1)">Read Full Essay →</a>
+                </div>
+            </div>
+
+            <!-- Card 2 with REAL thumbnail image -->
+            <div class="glass-card essay-card animate-on-scroll delay-1">
+                <div class="essay-thumbnail-wrapper">
+                    <img src="https://saigalclinic.com/wp-content/uploads/2023/03/final-1.jpg" alt="Avoid Cancer" class="essay-thumbnail">
+                </div>
+                <div class="essay-card-body">
+                    <span class="essay-date">May 2024</span>
+                    <h3 class="essay-title">AVOID CANCER.</h3>
+                    <p class="essay-excerpt">
+                        Cancer is a Genetic Disease. Somatic mutations in cellular oncogenes and tumor suppressors lead to uncontrolled clonal growth...
+                    </p>
+                    <div class="essay-badges" style="margin-bottom: 1.5rem;">
+                        <span class="badge badge-accent-2">Oncology</span>
+                        <span class="badge">Health Science</span>
+                    </div>
+                    <a class="essay-cta" onclick="openEssayModal(2)">Read Essay →</a>
+                </div>
+            </div>
+
+            <!-- Card 3 Teaser -->
+            <div class="glass-card essay-card placeholder-card animate-on-scroll delay-2" style="border-style: dashed; background: rgba(255,255,255,0.01); justify-content: center; align-items: center; text-align: center; padding: 3rem 2.5rem;">
+                <span style="font-size: 2.5rem; margin-bottom: 1rem; display: inline-block;">🧬</span>
+                <h3 style="font-size: 1.35rem; color: var(--text-secondary); margin-bottom: 0.75rem;">Coming Soon: New Essay</h3>
+                <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.25rem;">Stay tuned for Dr. Saigal's upcoming popular health science publications.</p>
+                <span class="badge badge-accent-1">Subscribe to get notified</span>
+            </div>
+        </div>
+        
+        <!-- Newsletter Box -->
+        <div class="subscribe-bar animate-on-scroll">
+            <div class="subscribe-content">
+                <h3 class="subscribe-title">Get Expositions Sent Directly To You</h3>
+                <p>Join the circle and get Dr. Saigal's latest health science essays delivered straight to your inbox.</p>
+            </div>
+            <form class="subscribe-form" id="newsletter-form" onsubmit="handleFormSubmit(event, 'newsletter-feedback')">
+                <input type="email" placeholder="Enter your email address" required>
+                <button type="submit" class="btn btn-gradient"><span>Subscribe →</span></button>
+            </form>
+        </div>
+        <div id="newsletter-feedback" class="form-feedback">Success! You have subscribed.</div>
+    </section>
+
+    <!-- Modal for Essays -->
+    <div class="essay-modal" id="essay-modal">
+        <div class="modal-overlay" onclick="closeEssayModal()"></div>
+        <div class="modal-container">
+            <button class="modal-close" onclick="closeEssayModal()">✕</button>
+            <div class="modal-header">
+                <span class="essay-date" id="modal-date"></span>
+                <h2 id="modal-title" style="font-size: 2.2rem; margin-top: 0.5rem;"></h2>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+       SECTION 4 — ANTI-AGING INSTITUTE (Coming Soon)
+       ========================================================================== -->
+    <section class="section-padding anti-aging-section" id="anti-aging">
+        <div class="container anti-aging-content">
+            <div class="hero-tag animate-on-scroll" style="background: rgba(139, 92, 246, 0.08); border-color: rgba(139, 92, 246, 0.3); color: var(--accent-purple); box-shadow: 0 0 20px rgba(139, 92, 246, 0.15);">Visionary Longevity</div>
+            
+            <h2 class="section-title animate-on-scroll" style="font-size: clamp(2.5rem, 5vw, 4.2rem); margin-top: 1rem;">The Saigal Clinic Institute<br>for Anti-Aging</h2>
+            <p class="section-subtitle animate-on-scroll delay-1" style="max-width: 600px; margin: 0 auto;">Coming Soon — Stay Tuned for Updates</p>
+            
+            <div class="teaser-grid">
+                <div class="teaser-card animate-on-scroll delay-1">
+                    <span class="teaser-icon">🔬</span>
+                    <h4 class="teaser-title">Longevity Protocols</h4>
+                </div>
+                <div class="teaser-card animate-on-scroll delay-2">
+                    <span class="teaser-icon">🧬</span>
+                    <h4 class="teaser-title">Precision Medicine</h4>
+                </div>
+                <div class="teaser-card animate-on-scroll delay-3">
+                    <span class="teaser-icon">🏋️</span>
+                    <h4 class="teaser-title">Lifestyle Optimization</h4>
+                </div>
+            </div>
+            
+            <div class="waitlist-box animate-on-scroll delay-4">
+                <p class="waitlist-text">Be the first to know when we launch the Institute.</p>
+                <form class="subscribe-form" id="waitlist-form" onsubmit="handleFormSubmit(event, 'waitlist-feedback')">
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit" class="btn btn-gradient" style="background: linear-gradient(135deg, #8B5CF6, #4A9EF5); box-shadow: 0 4px 20px rgba(139, 92, 246, 0.3);"><span>Join the Waitlist →</span></button>
+                </form>
+                <div id="waitlist-feedback" class="form-feedback">Success! You are on the waitlist.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       SECTION 5 — CLINICAL PROTOCOLS (AVOID DISEASE / MAX OUT)
+       ========================================================================== -->
+    <section class="section-padding container" id="protocols">
+        <div class="section-header animate-on-scroll">
+            <span class="section-tag">Core Disciplines</span>
+            <h2 class="section-title">Clinical Optimization Protocols.</h2>
+            <p class="section-subtitle">Dual-focused wellness strategies built to maximize individual performance and aggressively prevent disease pathways.</p>
+        </div>
+
+        <div class="protocol-grid">
+            <div class="protocol-content animate-on-scroll">
+                <div class="protocol-list-container">
+                    <!-- Column 1: Max Out -->
+                    <div class="protocol-column">
+                        <h4>Max Yourself Out</h4>
+                        <ul class="protocol-items">
+                            <li class="protocol-item">Orthopaedic Optimization</li>
+                            <li class="protocol-item">Computational Medicine</li>
+                            <li class="protocol-item">Integrative Healing</li>
+                            <li class="protocol-item">Physical Training</li>
+                            <li class="protocol-item">Advanced Recovery</li>
+                            <li class="protocol-item">Individualized Care</li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 2: Avoid Disease -->
+                    <div class="protocol-column">
+                        <h4>Avoid Disease</h4>
+                        <ul class="protocol-items">
+                            <li class="protocol-item">Cancer Prevention</li>
+                            <li class="protocol-item">Telemedical Services</li>
+                            <li class="protocol-item">Anti-Aging Lifestyle</li>
+                            <li class="protocol-item">Genomic Profiling</li>
+                            <li class="protocol-item">Dental Optimization</li>
+                            <li class="protocol-item">Adequate Hydration</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visual card using REAL fitness image -->
+            <div class="protocol-visual-card animate-on-scroll delay-2">
+                <img src="https://saigalclinic.com/wp-content/uploads/2022/03/IMG_6067-768x768.jpg" alt="Saigal Clinic Fitness Training" class="protocol-img">
+                <div class="protocol-overlay-text">
+                    <h4>Precision Performance</h4>
+                    <p>Evidence-based physical training, advanced recovery systems, and targeted wellness medicine designed for peak human output.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       SECTION 6 — ENJOY LIFE!
+       ========================================================================== -->
+    <section class="section-padding container" id="enjoy-life">
+        <div class="enjoy-grid">
+            <!-- Visual card using REAL lifestyle/travel image -->
+            <div class="enjoy-photo-card animate-on-scroll">
+                <img src="https://saigalclinic.com/wp-content/uploads/2023/03/DSC00046-2-768x512.jpg" alt="Enjoying Life - Saigal Clinic" class="enjoy-img">
+            </div>
+
+            <div class="enjoy-list-wrapper animate-on-scroll delay-1">
+                <div class="section-header" style="margin-bottom: 2.5rem;">
+                    <span class="section-tag">Human Spirit & Enjoyment</span>
+                    <h2 class="section-title" style="font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1rem;">Enjoy Life!</h2>
+                    <p class="section-subtitle">We believe true longevity is incomplete without enjoying the absolute best things that life, science, and the world have to offer.</p>
+                </div>
+
+                <div class="enjoy-items-grid">
+                    <div class="enjoy-pill"><span>🏃‍♂️</span> Athletics</div>
+                    <div class="enjoy-pill"><span>✈️</span> Travel & Languages</div>
+                    <div class="enjoy-pill"><span>🎵</span> Music</div>
+                    <div class="enjoy-pill"><span>🥗</span> Food & Nutrition</div>
+                    <div class="enjoy-pill"><span>🎮</span> Gaming</div>
+                    <div class="enjoy-pill"><span>🔬</span> Science & Tech.</div>
+                    <div class="enjoy-pill"><span>🎬</span> Cinema</div>
+                    <div class="enjoy-pill"><span>📚</span> Reading & Writing</div>
+                    <div class="enjoy-pill"><span>❤️</span> Philanthropy</div>
+                    <div class="enjoy-pill" style="grid-column: span 3; justify-content: center; background: linear-gradient(135deg, rgba(232, 96, 154, 0.05), rgba(74, 158, 245, 0.05));"><span>🧘‍♂️</span> Relaxation & Meditation</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       SECTION 7 — YOUTUBE / MEDIA (ACTUAL EMBED)
+       ========================================================================== -->
+    <section class="section-padding container" id="youtube">
+        <div class="section-header animate-on-scroll" style="text-align: center; margin: 0 auto 4rem auto;">
+            <span class="section-tag">High-Powered Video Broadcast</span>
+            <h2 class="section-title">The Highest-Powered Health Science Channel.</h2>
+            <p class="section-subtitle">
+                Tune into Expositions on Popular Health Science & Technology, Fitness & Wellness, and Lifestyle content. Hosted by Ammar Saigal, MD, MPH — New York State Licensed Physician & Popular Science Expert.
+            </p>
+        </div>
+        
+        <div class="youtube-layout animate-on-scroll">
+            <div class="video-container">
+                <!-- Actual Youtube Video Embed -->
+                <iframe src="https://www.youtube.com/embed/kYJt2xL7-14?rel=0&modestbranding=1" title="Ammar Saigal - Live High-Powered" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+
+            <div class="youtube-cta">
+                <a href="https://www.youtube.com/@ammarsaigal6075" target="_blank" rel="noopener" class="btn btn-gradient"><span>Subscribe on YouTube — Join The Wave! →</span></a>
+            </div>
+            
+            <p class="youtube-disclaimer">
+                Disclaimer: Educational content is broadcast for informational purposes only. Saigal Clinic, LLC does not make any representation or warranties with respect to the accuracy, applicability, or completeness of the published expositions.
+            </p>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       SECTION 8 — PHILANTHROPY
+       ========================================================================== -->
+    <section class="section-padding container" id="philanthropy">
+        <div class="philanthropy-layout">
+            <!-- Left Bio Card -->
+            <div class="philanthropy-card animate-on-scroll">
+                <div class="philanthropy-avatar-container">
+                    <div class="philanthropy-avatar">
+                        <!-- Custom vector icon for Philanthropy director -->
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    </div>
+                </div>
+                <h3 class="philanthropy-name">Irum Saigal</h3>
+                <span class="philanthropy-role">Director of Philanthropy</span>
+                <span class="philanthropy-badge">Saigal Clinic LLC</span>
+            </div>
+            
+            <!-- Right Info -->
+            <div class="philanthropy-info animate-on-scroll delay-1">
+                <span class="section-tag">Humanitarian Impact</span>
+                <h2 class="philanthropy-headline">Giving Back — The Saigal Clinic Foundation.</h2>
+                <p class="philanthropy-copy">
+                    "Philanthropy is ever-important in today's times. Our organization strives to uphold the highest virtues of international and domestic charity alike. Join us in spreading education and other means of support to those who deserve it most."
+                </p>
+                <a class="btn btn-gradient" onclick="triggerPhilanthropySupport()"><span>Support Our Mission →</span></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       SECTION 9 — ASK DR. SAIGAL (Q&A Form)
+       ========================================================================== -->
+    <section class="section-padding container" id="contact">
+        <div class="qa-container">
+            <div class="section-header animate-on-scroll" style="text-align: center; margin: 0 auto 4rem auto;">
+                <span class="section-tag">Interactive Q&A Forum</span>
+                <h2 class="section-title">Ask Us Anything.</h2>
+                <p class="section-subtitle">Submit any interesting health science question!</p>
+            </div>
+            
+            <form class="qa-form animate-on-scroll" id="qa-form" onsubmit="handleFormSubmit(event, 'qa-feedback')">
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="text" id="qa-name" class="form-input" placeholder=" " required>
+                        <label for="qa-name" class="form-label">Your Name</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="qa-email" class="form-input" placeholder=" " required>
+                        <label for="qa-email" class="form-label">Your Email</label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <textarea id="qa-question" class="form-input" placeholder=" " required></textarea>
+                    <label for="qa-question" class="form-label">Your Health Science Question</label>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 2.5rem; display: flex; align-items: center; gap: 0.75rem;">
+                    <input type="checkbox" id="qa-club" style="width: auto; height: auto; cursor: pointer; accent-color: var(--accent-pink);">
+                    <label for="qa-club" style="color: var(--text-secondary); font-size: 0.95rem; cursor: pointer;">Join the Clinic Club for the latest LIT Health Science, Fitness & Wellness, and Longevity News</label>
+                </div>
+                
+                <div style="text-align: center;">
+                    <button type="submit" class="btn btn-gradient"><span>Send Question →</span></button>
+                </div>
+                
+                <p class="qa-recaptcha-note">
+                    This site is protected by reCAPTCHA and the Google 
+                    <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a> and 
+                    <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Terms of Service</a> apply.
+                </p>
+                
+                <div id="qa-feedback" class="form-feedback">Thank you for your question! Dr. Saigal will review it.</div>
+            </form>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       SECTION 10 — FOOTER
+       ========================================================================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid animate-on-scroll">
+                <!-- Brand col -->
+                <div class="footer-brand">
+                    <div class="logo-wrapper">
+                        <!-- Inline SVG Recreated Logo -->
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 120" style="display: block; width: 100%; height: auto;">
+                            <!-- DNA Rungs behind text -->
+                            <line x1="39" y1="42.5" x2="39" y2="77.5" stroke="#E8609A" stroke-width="2.5" opacity="0.8"/>
+                            <line x1="75" y1="95" x2="75" y2="25" stroke="#4A9EF5" stroke-width="2.5" opacity="0.8"/>
+                            <line x1="111.25" y1="77.5" x2="111.25" y2="42.5" stroke="#E8609A" stroke-width="2.5" opacity="0.8"/>
+                            
+                            <line x1="147.5" y1="60" x2="147.5" y2="60" stroke="#4A9EF5" stroke-width="2" opacity="0.3"/>
+                            <line x1="183.75" y1="42.5" x2="183.75" y2="77.5" stroke="#E8609A" stroke-width="2" opacity="0.3"/>
+                            <line x1="220" y1="25" x2="220" y2="95" stroke="#4A9EF5" stroke-width="2" opacity="0.3"/>
+                            <line x1="256.25" y1="42.5" x2="256.25" y2="77.5" stroke="#E8609A" stroke-width="2" opacity="0.3"/>
+                            <line x1="292.5" y1="60" x2="292.5" y2="60" stroke="#4A9EF5" stroke-width="2" opacity="0.3"/>
+                            <line x1="328.75" y1="77.5" x2="328.75" y2="42.5" stroke="#E8609A" stroke-width="2" opacity="0.3"/>
+                            
+                            <line x1="365" y1="95" x2="365" y2="25" stroke="#4A9EF5" stroke-width="2.5" opacity="0.8"/>
+                            <line x1="401.25" y1="77.5" x2="401.25" y2="42.5" stroke="#E8609A" stroke-width="2.5" opacity="0.8"/>
+                            <line x1="437.5" y1="60" x2="437.5" y2="60" stroke="#4A9EF5" stroke-width="2.5" opacity="0.8"/>
+                            
+                            <!-- DNA Strands (White) -->
+                            <path d="M 20,60 C 47.5,95 102.5,95 130,60 C 157.5,25 212.5,25 240,60 C 267.5,95 322.5,95 350,60 C 377.5,25 432.5,25 460,60" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.9"/>
+                            <path d="M 20,60 C 47.5,25 102.5,25 130,60 C 157.5,95 212.5,95 240,60 C 267.5,25 322.5,25 350,60 C 377.5,95 432.5,95 460,60" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.9"/>
+                            
+                            <!-- Node Dots -->
+                            <circle cx="20" cy="60" r="4.5" fill="#FFFFFF"/>
+                            <circle cx="39" cy="77.5" r="4.5" fill="#FFFFFF"/>
+                            <circle cx="75" cy="95" r="5" fill="#FFFFFF"/>
+                            <circle cx="111.25" cy="77.5" r="4.5" fill="#FFFFFF"/>
+                            <circle cx="130" cy="60" r="4" fill="#FFFFFF"/>
+                            <circle cx="147.5" cy="42.5" r="4.5" fill="#FFFFFF"/>
+                            <circle cx="183.75" cy="29.7" r="4.5" fill="#FFFFFF"/>
+                            <circle cx="220" cy="25" r="5" fill="#FFFFFF"/>
+                            <circle cx="256.25" cy="29.7" r="4.5" fill="#FFFFFF"/>
+                            <circle cx="292.5" cy="42.5" r="4.5" fill="#FFFFFF"/>
+                            <circle cx="311.25" cy="60" r="4" fill="#FFFFFF"/>
+                            <circle cx="328.75" cy="77.5" r="4.5" fill="#FFFFFF"/>
+                            <circle cx="365" cy="95" r="5" fill="#FFFFFF"/>
+                            <circle cx="401.25" cy="77.5" r="4.5" fill="#FFFFFF"/>
+                            <circle cx="437.5" cy="60" r="4.5" fill="#FFFFFF"/>
+                            <circle cx="460" cy="60" r="4.5" fill="#FFFFFF"/>
+
+                            <!-- Text Overlay Rect -->
+                            <rect x="85" y="40" width="330" height="40" fill="#0A0E2A" rx="8" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" />
+                            <!-- Text -->
+                            <text x="250" y="66" fill="#FFFFFF" font-family="'Syne', sans-serif" font-size="19" font-weight="800" text-anchor="middle" letter-spacing="2.5">A. N. SAIGAL, MD, MPH</text>
+                        </svg>
+                    </div>
+                    <p class="footer-desc">A premier Life Sciences company committed to Wellness & Longevity.</p>
+                    <div class="footer-location">
+                        <span class="location-icon">📍</span>
+                        <span>Manhattan, New York City</span>
+                    </div>
+                </div>
+
+                <!-- Col 1 -->
+                <div>
+                    <h4 class="footer-col-title">About</h4>
+                    <ul class="footer-links-list">
+                        <li class="footer-link-item"><a href="#about">About Dr. Saigal</a></li>
+                        <li class="footer-link-item"><a href="#about">Credentials</a></li>
+                        <li class="footer-link-item"><a href="#hero">Mission Pillars</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 2 -->
+                <div>
+                    <h4 class="footer-col-title">Science Hub</h4>
+                    <ul class="footer-links-list">
+                        <li class="footer-link-item"><a href="#science-hub">Micro-Essays</a></li>
+                        <li class="footer-link-item"><a href="#science-hub">Subscribe</a></li>
+                        <li class="footer-link-item"><a href="#youtube">YouTube Channel</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3 -->
+                <div>
+                    <h4 class="footer-col-title">Innovation</h4>
+                    <ul class="footer-links-list">
+                        <li class="footer-link-item"><a href="#anti-aging">Anti-Aging Institute</a></li>
+                        <li class="footer-link-item"><a href="#protocols">Protocols</a></li>
+                        <li class="footer-link-item"><a href="#enjoy-life">Enjoy Life</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4 -->
+                <div>
+                    <h4 class="footer-col-title">Connect</h4>
+                    <ul class="footer-links-list">
+                        <li class="footer-link-item"><a href="#contact">Ask Dr. Saigal</a></li>
+                        <li class="footer-link-item"><a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a></li>
+                        <li class="footer-link-item"><a href="https://youtube.com/@ammarsaigal6075" target="_blank" rel="noopener">YouTube</a></li>
+                        <li class="footer-link-item"><a href="#philanthropy">Philanthropy</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Copyright Bar -->
+            <div class="footer-bottom">
+                <span class="copyright-text">
+                    COPYRIGHT © 2025 SAIGAL CLINIC - ALL RIGHTS RESERVED | <a href="https://saigalclinic.com" style="text-decoration: underline;">saigalclinic.com</a>
+                </span>
+                <span class="trademark-text">
+                    QUANTUM CYBERNETIC TECHNOLOGIES
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to top button -->
+    <button class="back-to-top" id="back-to-top" aria-label="Back to Top">↑</button>
+
+    <!-- ==========================================================================
+       JAVASCRIPT FOR INTERACTIVITY
+       ========================================================================== -->
+    <script>
+        /* ==========================================================================
+           1. NAVIGATION SCROLL & TOGGLE
+           ========================================================================== */
+        const navbar = document.getElementById('navbar');
+        const navToggle = document.getElementById('nav-toggle');
+        const navLinksContainer = document.getElementById('nav-links');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const backToTopBtn = document.getElementById('back-to-top');
+
+        // Toggle glass class on scroll
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+                backToTopBtn.classList.add('visible');
+            } else {
+                navbar.classList.remove('scrolled');
+                backToTopBtn.classList.remove('visible');
+            }
+        });
+
+        // Mobile hamburger toggle
+        navToggle.addEventListener('click', () => {
+            navToggle.classList.toggle('open');
+            navLinksContainer.classList.toggle('open');
+        });
+
+        // Close menu on link click
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navToggle.classList.remove('open');
+                navLinksContainer.classList.remove('open');
+            });
+        });
+
+        // Back to top scroll
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        /* ==========================================================================
+           2. INTERSECTION OBSERVER ANIMATIONS
+           ========================================================================== */
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in-view');
+                    
+                    // Trigger counter stats animations if this is the stats container
+                    if (entry.target.classList.contains('hero-stats-bar')) {
+                        animateCounters();
+                    }
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        /* ==========================================================================
+           3. TIMELINE SCROLL TRIGGERED LINE PROGRESS
+           ========================================================================== */
+        const timelineWrapper = document.querySelector('.timeline-wrapper');
+        const progressLine = document.querySelector('.timeline-progress-line');
+        const timelineItems = document.querySelectorAll('.timeline-item');
+
+        window.addEventListener('scroll', () => {
+            if (!timelineWrapper) return;
+            const rect = timelineWrapper.getBoundingClientRect();
+            const viewHeight = window.innerHeight;
+            
+            if (rect.top < viewHeight && rect.bottom > 0) {
+                const totalHeight = rect.height;
+                const scrolled = viewHeight - rect.top;
+                // Scale progress from start of viewport entry to 75% down the page
+                const percentage = Math.min(Math.max(scrolled / (viewHeight + totalHeight - 250), 0), 1);
+                progressLine.style.height = `${percentage * 100}%`;
+                
+                // Toggle active states for timeline entries as scroll reaches them
+                timelineItems.forEach(item => {
+                    const itemRect = item.getBoundingClientRect();
+                    if (itemRect.top < viewHeight * 0.75) {
+                        item.classList.add('active');
+                    } else {
+                        item.classList.remove('active');
+                    }
+                });
+            }
+        });
+
+        /* ==========================================================================
+           4. NUMERICAL COUNTER ANIMATION
+           ========================================================================== */
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-num[data-count]');
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-count'));
+                const duration = 2000; // ms
+                const stepTime = 30; // ms
+                const steps = duration / stepTime;
+                const increment = target / steps;
+                let current = 0;
+
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        counter.textContent = target + '%';
+                        clearInterval(timer);
+                    } else {
+                        counter.textContent = Math.floor(current) + '%';
+                    }
+                }, stepTime);
+            });
+        }
+
+        /* ==========================================================================
+           5. CANVAS DNA 3D ROTATION PARTICLE SYSTEM
+           ========================================================================== */
+        const canvas = document.getElementById('hero-dna-canvas');
+        if (canvas) {
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            const numNodes = 28;
+            const radius = 90;
+            const rungGap = 26;
+            
+            let width = canvas.width = canvas.offsetWidth;
+            let height = canvas.height = canvas.offsetHeight;
+            
+            let rotationAngle = 0;
+            let tiltX = 0.25; // Default tilt angle
+            let tiltZ = -0.15;
+            
+            let mouse = { x: width / 2, y: height / 2, targetTiltX: 0.25, targetTiltZ: -0.15 };
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = canvas.offsetWidth;
+                height = canvas.height = canvas.offsetHeight;
+            });
+
+            // Smooth mouse rotation tilt tracking
+            window.addEventListener('mousemove', (e) => {
+                const rect = canvas.getBoundingClientRect();
+                const mx = e.clientX - rect.left;
+                const my = e.clientY - rect.top;
+                
+                // Convert mouse position to target rotations
+                mouse.targetTiltX = ((my / height) - 0.5) * 0.7;
+                mouse.targetTiltZ = -((mx / width) - 0.5) * 0.7;
+            });
+
+            function renderDNA() {
+                ctx.clearRect(0, 0, width, height);
+                
+                // Interpolate tilts for inertia physics
+                tiltX += (mouse.targetTiltX - tiltX) * 0.05;
+                tiltZ += (mouse.targetTiltZ - tiltZ) * 0.05;
+                
+                rotationAngle += 0.012; // Base speed of rotation
+
+                const strands = [[], []];
+
+                // Calculate nodes positions in 3D & project them to 2D
+                for (let i = 0; i < numNodes; i++) {
+                    const progress = i / numNodes;
+                    // Vertical position centered in canvas
+                    const y3d = (progress * (numNodes * rungGap)) - ((numNodes * rungGap) / 2);
+                    
+                    // Twist angle
+                    const theta = progress * Math.PI * 3.5 + rotationAngle;
+                    
+                    // Strand A
+                    const xa = radius * Math.cos(theta);
+                    const za = radius * Math.sin(theta);
+                    // Strand B (180 degrees out of phase)
+                    const xb = radius * Math.cos(theta + Math.PI);
+                    const zb = radius * Math.sin(theta + Math.PI);
+                    
+                    // Project both nodes
+                    strands[0].push(project3D(xa, y3d, za));
+                    strands[1].push(project3D(xb, y3d, zb));
+                }
+
+                // Draw Rungs (Connections)
+                for (let i = 0; i < numNodes; i++) {
+                    const nodeA = strands[0][i];
+                    const nodeB = strands[1][i];
+                    
+                    // Render rung line with depth-based opacity
+                    const avgDepth = (nodeA.z + nodeB.z) / 2;
+                    // Map depth to visibility opacity
+                    const opacity = Math.min(Math.max((avgDepth + radius) / (2 * radius), 0.15), 0.8);
+                    
+                    ctx.beginPath();
+                    ctx.moveTo(nodeA.x, nodeA.y);
+                    ctx.lineTo(nodeB.x, nodeB.y);
+                    
+                    // Alternate colors: Pink (accent-1) or Blue (accent-2)
+                    const strokeColor = (i % 2 === 0) ? `rgba(232, 96, 154, ${opacity})` : `rgba(74, 158, 245, ${opacity})`;
+                    ctx.strokeStyle = strokeColor;
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                }
+
+                // Draw Strand Beads (Dots)
+                for (let s = 0; s < 2; s++) {
+                    for (let i = 0; i < numNodes; i++) {
+                        const node = strands[s][i];
+                        const size = Math.min(Math.max(((node.z + radius) / (2 * radius)) * 3.5 + 2, 1.5), 5.5);
+                        const opacity = Math.min(Math.max((node.z + radius) / (2 * radius), 0.25), 1.0);
+                        
+                        ctx.beginPath();
+                        ctx.arc(node.x, node.y, size, 0, Math.PI * 2);
+                        
+                        // Solid core beads: Primary white with subtle colored shadow
+                        ctx.fillStyle = `rgba(255, 255, 255, ${opacity})`;
+                        ctx.shadowColor = (s === 0) ? '#E8609A' : '#4A9EF5';
+                        ctx.shadowBlur = (opacity > 0.6) ? 8 : 0;
+                        ctx.fill();
+                        ctx.shadowBlur = 0; // Reset blur
+                    }
+                }
+
+                requestAnimationFrame(renderDNA);
+            }
+
+            // Project 3D coordinate onto 2D screen viewport
+            function project3D(x, y, z) {
+                // Rotate around X-axis (pitch tilt)
+                let yRot = y * Math.cos(tiltX) - z * Math.sin(tiltX);
+                let zRot = y * Math.sin(tiltX) + z * Math.cos(tiltX);
+                
+                // Rotate around Z-axis (roll tilt)
+                let xRot = x * Math.cos(tiltZ) - yRot * Math.sin(tiltZ);
+                yRot = x * Math.sin(tiltZ) + yRot * Math.cos(tiltZ);
+                
+                // Perspective projection factor
+                const distance = 500;
+                const scaleFactor = distance / (distance + zRot);
+                
+                return {
+                    x: (width / 2) + (xRot * scaleFactor),
+                    y: (height / 2) + (yRot * scaleFactor),
+                    z: zRot
+                };
+            }
+
+            renderDNA();
+        }
+
+        /* ==========================================================================
+           6. MICRO-ESSAYS MODAL DATA & FUNCTIONS
+           ========================================================================== */
+        const essays = {
+            1: {
+                title: "MORPH INTO A SUPERHUMAN!",
+                date: "June 2024 • Popular Science Essay",
+                body: `<p>Hello! It's <strong>DOC</strong> here. You should definitely try to get as <strong>JACKED</strong> as possible — morph into a superhuman!!</p>
+                       <p>Modern clinical medicine often focuses heavily on chronic disease management and cardiovascular stats, but true vitality, mobility, and longevity are anchored to skeletal muscle and physical power.</p>
+                       <p>Sarcopenia—the progressive, age-related loss of skeletal muscle mass and functional strength—is one of the single greatest threats to healthspan. Muscle is not simply a biological lever for movement; it is an active endocrine organ that regulates glucose disposal, supports systemic metabolic health, and acts as a massive buffer against inflammation.</p>
+                       <p>When you train for strength, you are literally inoculating your body against future fragility. Physical power coordinates neuromuscular patterns, strengthens bone density, and reinforces mitochondrial density. To live superbly is to be physically capable. Lift heavy, keep moving, and build your armor.</p>`
+            },
+            2: {
+                title: "Cancer is a Genetic Disease",
+                date: "May 2024 • Medical Oncology Essay",
+                body: `<p>Cancer is fundamentally a disease of genomic regulation. At its physiological core, cancer is driven by progressive mutations in critical genes that control cell growth, cellular division, and DNA repair mechanisms.</p>
+                       <p>Oncogenes function like stuck accelerators, driving unchecked cellular replication. Conversely, tumor suppressor genes represent the brakes; when mutated or silenced, the cell loses its ability to halt division or trigger apoptosis (programmed cell death) in response to DNA damage.</p>
+                       <p>Understanding the evolutionary biology of somatic mutations allows us to move away from systemic toxins toward molecularly targeted therapies. However, while the origin is genetic, the progression is metabolic. By optimizing our metabolic environments through lifestyle medicine—lowering systemic insulin levels, curbing chronic cellular inflammation, and supporting mitochondrial health—we directly influence the cellular battlefield. The genomes in our cells respond to the lifestyle decisions we make every day.</p>`
+            }
+        };
+
+        const modal = document.getElementById('essay-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalDate = document.getElementById('modal-date');
+        const modalBody = document.getElementById('modal-body');
+
+        function openEssayModal(id) {
+            const essay = essays[id];
+            if (!essay) return;
+            
+            modalTitle.textContent = essay.title;
+            modalDate.textContent = essay.date;
+            modalBody.innerHTML = essay.body;
+            
+            modal.classList.add('open');
+            document.body.style.overflow = 'hidden'; // Stop background scrolling
+        }
+
+        function closeEssayModal() {
+            modal.classList.remove('open');
+            document.body.style.overflow = ''; // Resume background scrolling
+        }
+
+        /* ==========================================================================
+           7. INTERACTIVE FORM SUBMISSIONS (Mock functionality)
+           ========================================================================== */
+        function handleFormSubmit(event, feedbackId) {
+            event.preventDefault();
+            const form = event.target;
+            const feedbackEl = document.getElementById(feedbackId);
+            
+            // Clear inputs
+            const inputs = form.querySelectorAll('input, textarea');
+            inputs.forEach(input => {
+                if (input.type === 'checkbox') {
+                    input.checked = false;
+                } else {
+                    input.value = '';
+                }
+                input.blur();
+            });
+            
+            // Show custom styled feedback alert
+            feedbackEl.className = 'form-feedback success';
+            setTimeout(() => {
+                feedbackEl.style.display = 'block';
+            }, 100);
+            
+            // Hide feedback after 5 seconds
+            setTimeout(() => {
+                feedbackEl.style.display = 'none';
+            }, 5000);
+        }
+
+        // Philanthropy support trigger
+        function triggerPhilanthropySupport() {
+            alert(`[Saigal Clinic Foundation support portal launching]\n\nThank you for your generosity! The donor and charity support terminal is currently loading. Let's make an international impact together.`);
+        }
+    </script>
+</body>
+</html>
